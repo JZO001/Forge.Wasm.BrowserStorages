@@ -20,11 +20,11 @@ namespace Forge.Wasm.BrowserStorages.Services.LocalStorage
         /// serializationProvider</exception>
         public LocalStorageServiceSync(ILogger<LocalStorageServiceSync> logger,
             ILocalStorageProviderSync storageProvider,
-            ISerializationProvider serializationProvider) : 
+            ISerializationProvider serializationProvider) :
             base(logger, storageProvider, serializationProvider)
         {
-            logger.LogDebug($"{this.GetType().Name}.ctor, ILocalStorageProviderSync, hash: {storageProvider.GetHashCode()}");
-            logger.LogDebug($"{this.GetType().Name}.ctor, ISerializationProvider, hash: {serializationProvider.GetHashCode()}");
+            logger.LogDebug("{TypeName}.ctor, ILocalStorageProviderSync, hash: {HashCode}", GetType().Name, storageProvider.GetHashCode());
+            logger.LogDebug("{TypeName}.ctor, ISerializationProvider, hash: {HashCode}", GetType().Name, serializationProvider.GetHashCode());
         }
 
     }

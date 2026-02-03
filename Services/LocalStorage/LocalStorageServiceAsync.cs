@@ -16,11 +16,11 @@ namespace Forge.Wasm.BrowserStorages.Services.LocalStorage
         /// <param name="serializationProvider">The serialization provider.</param>
         public LocalStorageServiceAsync(ILogger<LocalStorageServiceAsync> logger,
             ILocalStorageProviderAsync storageProvider,
-            ISerializationProvider serializationProvider) : 
+            ISerializationProvider serializationProvider) :
             base(logger, storageProvider, serializationProvider)
         {
-            logger.LogDebug($"{this.GetType().Name}.ctor, ILocalStorageProviderAsync, hash: {storageProvider.GetHashCode()}");
-            logger.LogDebug($"{this.GetType().Name}.ctor, ISerializationProvider, hash: {serializationProvider.GetHashCode()}");
+            logger.LogDebug("{TypeName}.ctor, ILocalStorageProviderAsync, hash: {HashCode}", GetType().Name, storageProvider.GetHashCode());
+            logger.LogDebug("{TypeName}.ctor, ISerializationProvider, hash: {HashCode}", GetType().Name, serializationProvider.GetHashCode());
         }
 
     }

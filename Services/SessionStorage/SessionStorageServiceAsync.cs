@@ -14,13 +14,13 @@ namespace Forge.Wasm.BrowserStorages.Services.SessionStorage
         /// <param name="logger">The logger.</param>
         /// <param name="storageProvider">The storage provider.</param>
         /// <param name="serializationProvider">The serialization provider.</param>
-        public SessionStorageServiceAsync(ILogger<SessionStorageServiceAsync> logger, 
+        public SessionStorageServiceAsync(ILogger<SessionStorageServiceAsync> logger,
             ISessionStorageProviderAsync storageProvider,
-            ISerializationProvider serializationProvider) : 
+            ISerializationProvider serializationProvider) :
             base(logger, storageProvider, serializationProvider)
         {
-            logger.LogDebug($"{this.GetType().Name}.ctor, ISessionStorageProviderAsync, hash: {storageProvider.GetHashCode()}");
-            logger.LogDebug($"{this.GetType().Name}.ctor, ISerializationProvider, hash: {serializationProvider.GetHashCode()}");
+            logger.LogDebug("{TypeName}.ctor, ISessionStorageProviderAsync, hash: {HashCode}", GetType().Name, storageProvider.GetHashCode());
+            logger.LogDebug("{TypeName}.ctor, ISerializationProvider, hash: {HashCode}", GetType().Name, serializationProvider.GetHashCode());
         }
 
     }

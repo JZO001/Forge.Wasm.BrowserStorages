@@ -30,9 +30,9 @@ namespace Forge.Wasm.BrowserStorages.Services.Abstraction
         /// serializationProvider</exception>
         protected StorageServiceBaseSync(ILogger logger, IStorageProviderSync storageProvider, ISerializationProviderBase serializationProvider)
         {
-            if (logger == null) throw new ArgumentNullException(nameof(logger));
-            if (storageProvider == null) throw new ArgumentNullException(nameof(storageProvider));
-            if (serializationProvider == null) throw new ArgumentNullException(nameof(serializationProvider));
+            if (logger is null) throw new ArgumentNullException(nameof(logger));
+            if (storageProvider is null) throw new ArgumentNullException(nameof(storageProvider));
+            if (serializationProvider is null) throw new ArgumentNullException(nameof(serializationProvider));
             _logger = logger;
             _storageProvider = storageProvider;
             _serializationProvider = serializationProvider;
@@ -148,12 +148,11 @@ namespace Forge.Wasm.BrowserStorages.Services.Abstraction
 
         private BeforeChangeEventArgs RaiseOnBeforeChange<TData>(string key, TData data, bool isDeserializationAllowedForPrevValue)
         {
-            var e = new BeforeChangeEventArgs
-            {
-                Key = key,
-                PreviousValue = GetInternal<TData>(key, isDeserializationAllowedForPrevValue),
-                NewValue = data
-            };
+            var e = new BeforeChangeEventArgs(
+                key,
+                GetInternal<TData>(key, isDeserializationAllowedForPrevValue),
+                data
+            );
 
             OnBeforeChange?.Invoke(this, e);
 
@@ -181,12 +180,11 @@ namespace Forge.Wasm.BrowserStorages.Services.Abstraction
 
         private void RaiseOnAfterChange(string key, object oldValue, object data)
         {
-            OnAfterChange?.Invoke(this, new AfterChangeEventArgs
-            {
-                Key = key,
-                PreviousValue = oldValue,
-                NewValue = data
-            });
+            OnAfterChange?.Invoke(this, new AfterChangeEventArgs(
+                key,
+                oldValue,
+                data
+            ));
         }
 
     }

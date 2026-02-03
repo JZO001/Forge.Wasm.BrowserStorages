@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
@@ -16,7 +17,12 @@ namespace Forge.Wasm.BrowserStorages.Serialization.DefaultSerializer
         /// <summary>
         /// Format: Days.Hours:Minutes:Seconds:Milliseconds
         /// </summary>
-        public const string TimeSpanFormatString = @"d\.hh\:mm\:ss\:FFF";
+        public const string TimeSpanFormatString = @"d\.hh\:mm\:ss\:FFFFFFF";
+
+        /// <summary>
+        /// Gets or sets the culture used for serialization and deserialization.
+        /// </summary>
+        public CultureInfo Culture { get; set; } = CultureInfo.GetCultureInfo("en-US");
 
         /// <summary>Deserialize timespan</summary>
         /// <param name="reader">The reader.</param>
@@ -34,7 +40,7 @@ namespace Forge.Wasm.BrowserStorages.Serialization.DefaultSerializer
                 return TimeSpan.Zero;
             }
 
-            if (!TimeSpan.TryParseExact(s, TimeSpanFormatString, null, out var parsedTimeSpan))
+            if (!TimeSpan.TryParseExact(s, TimeSpanFormatString, Culture, out TimeSpan parsedTimeSpan))
             {
                 throw new FormatException($"Input timespan is not in an expected format : expected {Regex.Unescape(TimeSpanFormatString)}. Please retrieve this key as a string and parse manually.");
             }
@@ -48,7 +54,7 @@ namespace Forge.Wasm.BrowserStorages.Serialization.DefaultSerializer
         /// <param name="options">An object that specifies serialization options to use.</param>
         public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
         {
-            var timespanFormatted = $"{value.ToString(TimeSpanFormatString)}";
+            string timespanFormatted = value.ToString(TimeSpanFormatString, Culture);
             writer.WriteStringValue(timespanFormatted);
         }
 

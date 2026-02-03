@@ -1,8 +1,9 @@
 ﻿using Microsoft.JSInterop;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Forge.Wasm.BrowserStorages.Storage.Abstraction
 {
@@ -22,7 +23,7 @@ namespace Forge.Wasm.BrowserStorages.Storage.Abstraction
         /// objectName</exception>
         protected StorageProviderAsyncBase(IJSRuntime jSRuntime, string objectName)
         {
-            if (jSRuntime == null) throw new ArgumentNullException(nameof(jSRuntime));
+            if (jSRuntime is null) throw new ArgumentNullException(nameof(jSRuntime));
             if (string.IsNullOrWhiteSpace(objectName)) throw new ArgumentNullException(nameof(objectName));
             _jSRuntime = jSRuntime;
             _objectName = objectName;
@@ -94,17 +95,15 @@ namespace Forge.Wasm.BrowserStorages.Storage.Abstraction
         /// <returns>
         ///   ValueTask
         /// </returns>
-        public ValueTask RemoveAsync(IEnumerable<string> keys, CancellationToken? cancellationToken = null)
+        public async ValueTask RemoveAsync(IEnumerable<string> keys, CancellationToken? cancellationToken = null)
         {
-            if (keys != null)
+            if (keys != null && keys.Any())
             {
-                foreach (var key in keys)
+                foreach (string key in keys)
                 {
-                    _jSRuntime.InvokeVoidAsync($"{_objectName}.removeItem", cancellationToken ?? CancellationToken.None, key);
+                    await _jSRuntime.InvokeVoidAsync($"{_objectName}.removeItem", cancellationToken ?? CancellationToken.None, key);
                 }
             }
-
-            return new ValueTask(Task.CompletedTask);
         }
 
         /// <summary>Saves an entry asynchroniously with the specified key.</summary>

@@ -7,18 +7,25 @@ namespace Forge.Wasm.BrowserStorages.Services
     [Serializable]
     public class AfterChangeEventArgs : EventArgs
     {
+        /// <summary>Initializes a new instance of the <see cref="AfterChangeEventArgs"/> class.</summary>
+        public AfterChangeEventArgs(string key, object previousValue, object newValue)
+        {
+            Key = key;
+            PreviousValue = previousValue;
+            NewValue = newValue;
+        }
 
         /// <summary>Gets the key.</summary>
         /// <value>The key.</value>
-        public string Key { get; set; }
+        public string Key { get; }
 
         /// <summary>Gets the previous value.</summary>
         /// <value>The previous value.</value>
-        public object PreviousValue { get; set; }
+        public object PreviousValue { get; }
 
         /// <summary>The new value.</summary>
         /// <value>The new value.</value>
-        public object NewValue { get; set; }
+        public object NewValue { get; }
 
     }
 

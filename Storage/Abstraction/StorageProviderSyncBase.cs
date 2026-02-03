@@ -24,7 +24,7 @@ namespace Forge.Wasm.BrowserStorages.Storage.Abstraction
         /// </exception>
         protected StorageProviderSyncBase(IJSInProcessRuntime jsInProcessRuntime, string objectName)
         {
-            if (jsInProcessRuntime == null) throw new ArgumentNullException(nameof(jsInProcessRuntime));
+            if (jsInProcessRuntime is null) throw new ArgumentNullException(nameof(jsInProcessRuntime));
             if (string.IsNullOrWhiteSpace(objectName)) throw new ArgumentNullException(nameof(objectName));
             _jsInProcessRuntime = jsInProcessRuntime;
             _objectName = objectName;

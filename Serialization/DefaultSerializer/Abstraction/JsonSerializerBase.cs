@@ -17,7 +17,7 @@ namespace Forge.Wasm.BrowserStorages.Serialization.DefaultSerializer.Abstraction
         /// <exception cref="System.ArgumentNullException">options</exception>
         protected JsonSerializerBase(IOptions<TOptions> options)
         {
-            if (options == null) throw new ArgumentNullException(nameof(options));
+            if (options is null) throw new ArgumentNullException(nameof(options));
             _options = options.Value;
         }
 
@@ -25,7 +25,7 @@ namespace Forge.Wasm.BrowserStorages.Serialization.DefaultSerializer.Abstraction
         /// <param name="sessionStorageOptions">The session storage options.</param>
         protected JsonSerializerBase(TOptions sessionStorageOptions)
         {
-            if (sessionStorageOptions == null) throw new ArgumentNullException(nameof(sessionStorageOptions));
+            if (sessionStorageOptions is null) throw new ArgumentNullException(nameof(sessionStorageOptions));
             _options = sessionStorageOptions;
         }
 
@@ -35,16 +35,16 @@ namespace Forge.Wasm.BrowserStorages.Serialization.DefaultSerializer.Abstraction
         /// <returns>Object represented by a string</returns>
         public string Serialize<TData>(TData data)
         {
-            return System.Text.Json.JsonSerializer.Serialize(data, _options.SerializeOptions);
+            return JsonSerializer.Serialize(data, _options.SerializeOptions);
         }
 
-        /// <summary>Deserializes the specified data.</summary>
+        /// <summary>Deserializes the specified text.</summary>
         /// <typeparam name="TData"></typeparam>
-        /// <param name="data">The data.</param>
+        /// <param name="text">The text.</param>
         /// <returns>The object or value</returns>
-        public TData Deserialize<TData>(string data)
+        public TData Deserialize<TData>(string text)
         {
-            return System.Text.Json.JsonSerializer.Deserialize<TData>(data, _options.DeserializeOptions);
+            return JsonSerializer.Deserialize<TData>(text, _options.DeserializeOptions);
         }
 
     }
