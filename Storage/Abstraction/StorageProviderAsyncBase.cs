@@ -101,7 +101,9 @@ namespace Forge.Wasm.BrowserStorages.Storage.Abstraction
             {
                 foreach (string key in keys)
                 {
-                    await _jSRuntime.InvokeVoidAsync($"{_objectName}.removeItem", cancellationToken ?? CancellationToken.None, key);
+                    await _jSRuntime
+                        .InvokeVoidAsync($"{_objectName}.removeItem", cancellationToken ?? CancellationToken.None, key)
+                        .ConfigureAwait(false);
                 }
             }
         }
