@@ -151,6 +151,3 @@ $RECYCLE.BIN/
 
 # Mac crap
 .DS_Store
-
-# For Future
-Forge.Wasm.BrowserStorages.xml
